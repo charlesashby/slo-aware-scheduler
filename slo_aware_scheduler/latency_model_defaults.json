@@ -1,0 +1,70 @@
+{
+  "default": {
+    "ttft_ms": {
+      "batch_x_prompt_tokens": 0.03952258017591793,
+      "batch_size": 3.6627897545654795,
+      "prompt_tokens": 0.0388721457807808,
+      "bias": 27.6800256382639
+    },
+    "decode_variants": {
+      "paper": {
+        "batch_x_accumulated_tokens": 0.000421052848120723,
+        "batch_size": 0.017842627878104214,
+        "accumulated_tokens": -0.00036008769258441195,
+        "bias": 11.42576212059918
+      },
+      "rich": {
+        "batch_size": 0.2410281276211629,
+        "prompt_tokens": 0.002747451361006821,
+        "completion_tokens": 0.03357645812820303,
+        "batch_x_prompt_tokens": 0.0005408245856440972,
+        "batch_x_completion_tokens": -0.0020127378855710628,
+        "prompt_x_completion_tokens": -1.7013014609512135e-05,
+        "log_prompt_tokens": -0.8703651290023171,
+        "log_completion_tokens": -2.002125181411984,
+        "bias": 21.07665604599504
+      }
+    }
+  },
+  "vqa": {
+    "ttft_ms": {
+      "batch_size": 184.5372951450698,
+      "text_prompt_tokens": -2.685272986707439,
+      "image_prompt_tokens": 1.578452749797183,
+      "batch_x_text_prompt_tokens": 1.0418208614640394,
+      "batch_x_image_prompt_tokens": -0.007765583072076865,
+      "prompt_tokens": -1.1068202368352327,
+      "bias": -259.0559114777876
+    },
+    "decode_variants": {
+      "paper": {
+        "batch_size": 20.049287569284495,
+        "text_prompt_tokens": 0.09938796413081034,
+        "image_prompt_tokens": -0.10934814230035628,
+        "completion_tokens": 0.10285247409001054,
+        "batch_x_text_prompt_tokens": -0.4668193943398086,
+        "batch_x_image_prompt_tokens": 0.00098348141594512,
+        "batch_x_completion_tokens": -0.14755485213119052,
+        "accumulated_tokens": 0.09289229594936559,
+        "bias": 7.622189186544605
+      },
+      "rich": {
+        "batch_size": 20.576557243066905,
+        "text_prompt_tokens": 4.844092189601598,
+        "image_prompt_tokens": -3.8654191007148575,
+        "completion_tokens": 1.940426059995412,
+        "prompt_tokens": 0.9786730416701812,
+        "batch_x_text_prompt_tokens": -0.49645203458182807,
+        "batch_x_image_prompt_tokens": 0.0012945868972842334,
+        "batch_x_completion_tokens": -0.14988805911150077,
+        "text_x_completion_tokens": -0.10455698878846918,
+        "image_x_completion_tokens": 0.0013248494837969638,
+        "log_text_prompt_tokens": -214.43716620002337,
+        "log_image_prompt_tokens": -51.28848660311279,
+        "log_completion_tokens": -19.788083190632904,
+        "accumulated_tokens": 2.919099093278722,
+        "bias": 813.402255102288
+      }
+    }
+  }
+}

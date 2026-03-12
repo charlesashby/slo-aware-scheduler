@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slo-aware-scheduler"
+version = "0.1.0"
+description = "Minimal single-backend vLLM scheduler"
+requires-python = ">=3.11"
+dependencies = [
+    "aiohttp>=3.9,<4",
+]
+
+[project.scripts]
+slo-aware-scheduler = "slo_aware_scheduler.server:main"
+slo-aware-scheduler-replay = "experiments.open_loop.run_replay:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["slo_aware_scheduler", "experiments", "experiments.*"]
+
+[tool.setuptools.package-data]
+slo_aware_scheduler = ["latency_model_defaults.json"]
