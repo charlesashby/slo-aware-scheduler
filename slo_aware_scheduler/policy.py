@@ -10,6 +10,8 @@ if TYPE_CHECKING:
 
 
 class BasePolicy(ABC):
+    MAX_CONCURRENCY = 64
+
     @staticmethod
     def empty_schedule(
         *,

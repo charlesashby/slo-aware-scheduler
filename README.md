@@ -9,7 +9,7 @@ source .venv/bin/activate
 pip install -e .
 ```
 
-## Run
+## Run vLLM
 
 ```bash
 vllm serve TinyLlama/TinyLlama-1.1B-Chat-v1.0 \
@@ -21,9 +21,25 @@ vllm serve TinyLlama/TinyLlama-1.1B-Chat-v1.0 \
   --enforce-eager
 ```
 
+## Run Annealing Policy
+
 ```bash
-slo-aware-scheduler --backend-url http://127.0.0.1:8001 --port 8000
+slo-aware-scheduler \
+  --backend-url http://127.0.0.1:8001 \
+  --port 8000 \
+  --policy anneal
 ```
+
+## Run AIMD Policy
+
+```bash
+slo-aware-scheduler \
+  --backend-url http://127.0.0.1:8001 \
+  --port 8000 \
+  --policy aimd
+```
+
+## Run Replay
 
 ```bash
 slo-aware-scheduler-replay \

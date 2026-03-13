@@ -8,9 +8,11 @@ from time import monotonic
 
 from aiohttp import web
 
+from .aimd import AIMDPolicy
 from .anneal import AnnealingPolicy
 from .headers import extract_request_metadata
 from .models import Job
+from .policy import BasePolicy
 from .report import stats_payload
 from .runtime import start_background_tasks, stop_background_tasks
 from .state import SchedulerState, StateConfig
@@ -21,7 +23,7 @@ class AppConfig:
     backend_url: str
     host: str = "0.0.0.0"
     port: int = 8000
-    max_running: float = 64.0
+    policy: str = "anneal"
     max_pending_jobs: int = 1024
     max_kv_cache_usage: float = 0.95
     dispatch_interval_ms: float = 100.0
@@ -37,7 +39,7 @@ class AppConfig:
             backend_url=args.backend_url,
             host=args.host,
             port=args.port,
-            max_running=args.max_running,
+            policy=str(args.policy),
             max_pending_jobs=args.max_pending_jobs,
             max_kv_cache_usage=args.max_kv_cache_usage,
             dispatch_interval_ms=args.dispatch_interval_ms,
@@ -74,14 +76,18 @@ async def stats(request: web.Request) -> web.Response:
 
 def build_app(config: AppConfig) -> web.Application:
     app = web.Application()
+    policy: BasePolicy
+    if config.policy == "aimd":
+        policy = AIMDPolicy()
+    else:
+        policy = AnnealingPolicy()
     app["state"] = SchedulerState(
         config=StateConfig(
             backend_url=config.backend_url,
-            max_running=config.max_running,
             max_pending_jobs=config.max_pending_jobs,
             max_kv_cache_usage=config.max_kv_cache_usage,
         ),
-        policy=AnnealingPolicy(),
+        policy=policy,
     )
     app["dispatch_tasks"] = set()
     app["dispatch_interval_s"] = config.dispatch_interval_s
@@ -99,7 +105,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--backend-url", required=True, help="Base URL of the vLLM server")
     parser.add_argument("--host", default="0.0.0.0")
     parser.add_argument("--port", type=int, default=8000)
-    parser.add_argument("--max-running", type=float, default=64.0)
+    parser.add_argument("--policy", choices=("anneal", "aimd"), default="anneal")
     parser.add_argument("--max-pending-jobs", type=int, default=1024)
     parser.add_argument("--max-kv-cache-usage", type=float, default=0.95)
     parser.add_argument("--dispatch-interval-ms", type=float, default=100.0)
